@@ -14,7 +14,7 @@ const config = {
       center: true,
       padding: "1.5rem",
       screens: {
-        "2xl": "40rem",
+        "2xl": "48rem",
       },
     },
     extend: {

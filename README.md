@@ -4,6 +4,14 @@ Frontend engineer at **Prosple**, building products end to end on the side. I ca
 
 ---
 
+#### Selected work
+
+- **[Kainly](https://gubriyeeel.vercel.app/projects/kainly)** ([live](https://www.kainly.com)): a calorie tracker that installs from the browser and reminds you to log.
+
+[Projects](https://gubriyeeel.vercel.app/projects) · [Writing](https://gubriyeeel.vercel.app/blogs)
+
+---
+
 <div align="center">
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" height="45" alt="typescript logo" />
   <img width="10" />
@@ -24,12 +32,18 @@ Frontend engineer at **Prosple**, building products end to end on the side. I ca
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bun/bun-original.svg" height="45" alt="bun logo" />
   <img width="10" />
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg" height="45" alt="django logo" />
+  <img width="10" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/graphql/graphql-plain.svg" height="45" alt="graphql logo" />
 </div>
 
-<div align="center" style="margin-top: 15px;">
+<br />
+
+<div align="center">
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" height="45" alt="postgres logo" />
   <img width="10" />
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg" height="45" alt="supabase logo" />
+  <img width="10" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" height="45" alt="docker logo" />
   <img width="10" />
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" height="45" alt="git logo" />
   <img width="10" />
@@ -43,7 +57,7 @@ Frontend engineer at **Prosple**, building products end to end on the side. I ca
 <br />
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/gubriyeeel)
-[![Portfolio](https://img.shields.io/badge/Portfolio-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white)](https://www.linkedin.com/in/gubriyeeel)
+[![Portfolio](https://img.shields.io/badge/Portfolio-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white)](https://gubriyeeel.vercel.app)
 
 <br />
 

@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import { ProjectSlider } from "@/components/project-slider";
 import { getProjects } from "@/lib/projects";
-import { posts } from "#site/content";
-import { sortPosts } from "@/lib/utils";
+import { getLivePosts } from "@/lib/posts";
 import PostRow from "@/components/post-row";
 import { SectionTitle } from "@/components/section-title";
 import { getExperiences } from "@/lib/experiences";
 import { ExperienceList } from "@/components/experience-list";
+import { HighlightList } from "@/components/highlight-list";
 import { Reveal } from "@/components/motion/reveal";
 import { CtaButton } from "@/components/cta-button";
 import { siteConfig } from "@/lib/site";
+
+// Rebuild at most hourly so scheduled posts go live without a deploy.
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Gubriyel | Software Engineer",
@@ -34,7 +37,7 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const sortedPosts = sortPosts(posts.filter((post) => post.published));
+  const sortedPosts = getLivePosts();
   const projects = await getProjects();
   const experiences = await getExperiences();
 
@@ -69,7 +72,7 @@ export default async function Home() {
       <section className="mb-8 mt-10">
         <h1 className="sr-only">Gabriel Sufrir</h1>
         <div
-          className="enter flex max-w-prose flex-col gap-4 leading-relaxed text-muted-foreground"
+          className="enter flex flex-col gap-4 leading-relaxed text-muted-foreground"
           style={{ "--i": 2 } as React.CSSProperties}
         >
           <p>
@@ -90,8 +93,12 @@ export default async function Home() {
 
       <Reveal as="section" className="mt-16">
         <SectionTitle
-          title="Case studies"
-          action={{ href: "/projects", label: "See all" }}
+          title="Projects"
+          action={
+            projects.length > 1
+              ? { href: "/projects", label: "See all" }
+              : undefined
+          }
         />
         <ProjectSlider projects={projects} />
       </Reveal>
@@ -106,6 +113,68 @@ export default async function Home() {
             <PostRow key={post.slug} {...post} />
           ))}
         </div>
+      </Reveal>
+
+      <Reveal as="section" className="mt-16">
+        <SectionTitle title="Background" />
+        <HighlightList
+          groups={[
+            {
+              label: "Education",
+              entries: [
+                {
+                  title: "BS Information Technology, Cum Laude",
+                  details: ["Pamantasan ng Lungsod ng Muntinlupa · July 2026"],
+                },
+              ],
+            },
+            {
+              label: "Awards",
+              entries: [
+                {
+                  title: "Mayor's Excellency Award",
+                  details: ["Mayor Ruffy Biazon"],
+                },
+                {
+                  title: "Congress Medal of Excellence",
+                  details: ["Representative Jaime “Jimmy” Fresnedi"],
+                },
+                {
+                  title: "Dean's Lister",
+                  details: ["All eligible semesters, 2nd year onward"],
+                },
+              ],
+            },
+            {
+              label: "Talk",
+              entries: [
+                {
+                  title: "Career Development",
+                  details: ["DSDB: Digital Skills & Design Bootcamp · PUP"],
+                },
+              ],
+            },
+            {
+              label: "Certificate",
+              entries: [
+                {
+                  title: "Foundations of User Experience (UX) Design",
+                  details: ["Google · Coursera course · August 2022"],
+                  href: "https://www.coursera.org/account/accomplishments/verify/38MNUK5STD2N",
+                },
+              ],
+            },
+            {
+              label: "Community",
+              entries: [
+                {
+                  title: "Google Developer Group Manila",
+                  details: ["Member"],
+                },
+              ],
+            },
+          ]}
+        />
       </Reveal>
 
       <Reveal>

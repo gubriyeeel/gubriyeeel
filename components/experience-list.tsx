@@ -9,6 +9,7 @@ function fmt(date: string) {
   return new Date(date).toLocaleDateString("en-US", {
     month: "short",
     year: "numeric",
+    timeZone: "UTC",
   });
 }
 
@@ -17,29 +18,22 @@ export function ExperienceList({ experiences }: { experiences: Experience[] }) {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <ol className="surface divide-y divide-white/[0.05] overflow-hidden">
+    <ol className="-mx-4 flex flex-col gap-1 sm:-mx-5">
       {experiences.map((exp, i) => {
         const isOpen = open === i;
-        const current = i === 0;
-        const end = current ? "Present" : fmt(experiences[i - 1].year);
+        const current = !exp.end;
+        const end = exp.end ? fmt(exp.end) : "Present";
+        const period = exp.start ? `${fmt(exp.start)} – ${end}` : end;
+        const expandable = exp.tech.length > 0;
         return (
           <li key={exp.companyName}>
             <button
               type="button"
-              aria-expanded={isOpen}
+              aria-expanded={expandable ? isOpen : undefined}
+              disabled={!expandable}
               onClick={() => setOpen(isOpen ? null : i)}
-              className="group flex w-full items-center gap-4 px-5 py-4 text-left outline-none transition-colors duration-300 hover:bg-white/[0.02] focus-visible:bg-white/[0.03] sm:px-6"
+              className="group flex w-full items-center gap-4 rounded-[1.5rem] px-4 py-4 text-left outline-none transition-colors duration-300 enabled:hover:bg-card focus-visible:bg-card sm:px-5"
             >
-              <span
-                className={cn(
-                  "grid size-10 shrink-0 place-items-center rounded-full text-sm font-semibold transition-colors duration-300",
-                  current
-                    ? "bg-foreground text-background"
-                    : "bg-secondary text-foreground/80",
-                )}
-              >
-                {exp.companyName.charAt(0).toUpperCase()}
-              </span>
               <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-2">
                   <span className="font-semibold tracking-tight">
@@ -57,10 +51,11 @@ export function ExperienceList({ experiences }: { experiences: Experience[] }) {
                 </span>
               </span>
               <span className="hidden shrink-0 text-right text-sm tabular-nums text-muted-foreground sm:block">
-                {fmt(exp.year)} – {end}
+                {period}
               </span>
               <PlusIcon
                 className={cn(
+                  !expandable && "invisible",
                   "size-4 shrink-0 text-muted-foreground transition-transform duration-500 ease-spring group-hover:text-foreground",
                   isOpen && "rotate-45",
                 )}
@@ -76,14 +71,14 @@ export function ExperienceList({ experiences }: { experiences: Experience[] }) {
               <div className="overflow-hidden">
                 <div
                   className={cn(
-                    "px-5 pb-5 pl-[4.75rem] transition-[opacity,transform,filter] duration-500 ease-out sm:px-6 sm:pl-20",
+                    "px-4 pb-4 pt-1 transition-[opacity,transform,filter] duration-500 ease-out sm:px-5",
                     isOpen
                       ? "opacity-100"
                       : "-translate-y-1 opacity-0 blur-[2px]",
                   )}
                 >
                   <p className="mb-3 text-sm text-muted-foreground sm:hidden">
-                    {fmt(exp.year)} – {end}
+                    {period}
                   </p>
                   <ul className="flex flex-wrap gap-1.5">
                     {exp.tech.map((t) => (

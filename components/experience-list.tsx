@@ -26,13 +26,22 @@ export function ExperienceList({ experiences }: { experiences: Experience[] }) {
         const period = exp.start ? `${fmt(exp.start)} – ${end}` : end;
         const expandable = exp.tech.length > 0;
         return (
-          <li key={exp.companyName}>
+          <li
+            key={exp.companyName}
+            className={cn(
+              "rounded-[1.5rem] transition-colors duration-300",
+              expandable && "hover:bg-card has-[:focus-visible]:bg-card",
+            )}
+          >
             <button
               type="button"
               aria-expanded={expandable ? isOpen : undefined}
               disabled={!expandable}
               onClick={() => setOpen(isOpen ? null : i)}
-              className="group flex w-full items-center gap-4 rounded-[1.5rem] px-4 py-4 text-left outline-none transition-colors duration-300 enabled:hover:bg-card focus-visible:bg-card sm:px-5"
+              className={cn(
+                "group flex w-full items-center gap-4 rounded-[1.5rem] px-4 py-4 text-left outline-none transition-[padding] duration-500 ease-out sm:px-5",
+                isOpen && expandable && "pb-2",
+              )}
             >
               <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-2">
@@ -71,7 +80,7 @@ export function ExperienceList({ experiences }: { experiences: Experience[] }) {
               <div className="overflow-hidden">
                 <div
                   className={cn(
-                    "px-4 pb-4 pt-1 transition-[opacity,transform,filter] duration-500 ease-out sm:px-5",
+                    "px-4 pb-4 transition-[opacity,transform,filter] duration-500 ease-out sm:px-5",
                     isOpen
                       ? "opacity-100"
                       : "-translate-y-1 opacity-0 blur-[2px]",

@@ -20,12 +20,17 @@ export async function generateMetadata({
   if (!project) return { title: "Project not found" };
 
   return {
-    title: `${project.name} case study`,
+    title: project.name,
     description: project.tagline,
     alternates: { canonical: `/projects/${project.slug}` },
     openGraph: {
       type: "article",
-      title: `${project.name} case study`,
+      title: project.name,
+      description: project.tagline,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: project.name,
       description: project.tagline,
     },
   };
@@ -84,7 +89,7 @@ export default async function ProjectPage({ params }: PageProps) {
         className="enter group inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
       >
         <ArrowLeftIcon className="transition-transform duration-500 ease-spring group-hover:-translate-x-0.5" />
-        All case studies
+        Back to projects
       </Link>
 
       <header className="mt-6">
@@ -178,12 +183,21 @@ export default async function ProjectPage({ params }: PageProps) {
         </Section>
       ) : null}
 
-      <CtaButton
-        href={`/projects/${nextProject.slug}`}
-        label={nextProject.name}
-        hint="next case study"
-        className="mt-16"
-      />
+      {projects.length > 1 ? (
+        <CtaButton
+          href={`/projects/${nextProject.slug}`}
+          label={nextProject.name}
+          hint="next project"
+          className="mt-16"
+        />
+      ) : (
+        <CtaButton
+          href="/contact"
+          label="Get in touch"
+          hint="open to work"
+          className="mt-16"
+        />
+      )}
     </main>
   );
 }

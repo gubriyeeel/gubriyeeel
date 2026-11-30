@@ -1,7 +1,7 @@
 import type { Project as ProjectType, ProjectStatus } from "@/lib/projects";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRightIcon } from "@radix-ui/react-icons";
+import { ArrowTopRightIcon } from "@radix-ui/react-icons";
 import { cn } from "@/lib/utils";
 
 const statusDot: Record<ProjectStatus, string> = {
@@ -31,10 +31,13 @@ export function ProjectCover({
   project,
   priority = false,
   className,
+  children,
 }: {
   project: ProjectType;
   priority?: boolean;
   className?: string;
+  /** Overlaid on the cover. Replaces the wordmark, which would repeat the name. */
+  children?: React.ReactNode;
 }) {
   const { accent, image, name } = project;
 
@@ -61,10 +64,10 @@ export function ProjectCover({
           width={1440}
           height={900}
           priority={priority}
-          sizes="(min-width: 640px) 560px, 100vw"
-          className="absolute left-[8%] top-[12%] w-[92%] rounded-tl-xl border-l border-t border-white/10 shadow-[0_20px_60px_-15px_rgb(0_0_0/0.8)] transition-transform duration-700 ease-spring group-hover:-translate-y-1"
+          sizes="(min-width: 768px) 700px, 100vw"
+          className="tilt absolute left-[8%] top-[12%] w-[92%] rounded-tl-xl border-l border-t border-white/10 shadow-[0_20px_60px_-15px_rgb(0_0_0/0.8)]"
         />
-      ) : (
+      ) : children ? null : (
         <div className="absolute inset-0 grid place-items-center p-6">
           <p
             aria-hidden
@@ -75,6 +78,8 @@ export function ProjectCover({
           </p>
         </div>
       )}
+
+      {children}
     </div>
   );
 }
@@ -92,33 +97,37 @@ export default function Project({
   priority,
   className,
 }: ProjectProps) {
-  const { slug, name, tagline, status, year } = project;
+  const { slug, name, tagline } = project;
 
   return (
     <Link
       href={`/projects/${slug}`}
       className={cn(
-        "surface spotlight pressable group flex w-full flex-col gap-5 p-3 hover:border-white/[0.12]",
+        "spotlight pressable group block w-full rounded-[var(--radius)]",
         className,
       )}
       style={{ "--i": index } as React.CSSProperties}
     >
-      <ProjectCover project={project} priority={priority} />
-      <div className="flex items-end justify-between gap-4 px-2 pb-2">
-        <div className="min-w-0">
-          <div className="flex items-center gap-2">
-            <StatusChip status={status} />
-            <span className="text-sm text-muted-foreground/70">{year}</span>
+      <ProjectCover
+        project={project}
+        priority={priority}
+        className="aspect-[4/3] rounded-[var(--radius)] group-hover:border-white/[0.14] sm:aspect-[16/10]"
+      >
+        {/* Fade keeps the text readable over any screenshot. */}
+        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-gradient-to-t from-black via-black/85 to-transparent p-5 pt-24 sm:p-6 sm:pt-32">
+          <div className="min-w-0">
+            <p className="text-xl font-semibold tracking-tight text-white">
+              {name}
+            </p>
+            <p className="mt-1 text-sm leading-relaxed text-white/75">
+              {tagline}
+            </p>
           </div>
-          <p className="mt-3 text-xl font-semibold tracking-tight">{name}</p>
-          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-            {tagline}
-          </p>
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white/10 text-white backdrop-blur transition-colors group-hover:bg-white/20">
+            <ArrowTopRightIcon className="size-4 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </span>
         </div>
-        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-secondary text-muted-foreground transition-colors group-hover:text-foreground">
-          <ArrowRightIcon className="size-4 transition-transform duration-500 ease-spring group-hover:translate-x-0.5" />
-        </span>
-      </div>
+      </ProjectCover>
     </Link>
   );
 }

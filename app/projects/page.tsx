@@ -6,7 +6,7 @@ import { CtaButton } from "@/components/cta-button";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Case studies by Gabriel Sufrir: the problem, what was built, the decisions behind it, and why it matters for the business.",
+    "Projects by Gabriel Sufrir: the problem, what was built, the decisions behind it, and why it matters for the business.",
   alternates: { canonical: "/projects" },
 };
 
@@ -17,14 +17,14 @@ export default async function Projects() {
     <main>
       <section className="mb-8 mt-12">
         <h1 className="enter" style={{ "--i": 1 } as React.CSSProperties}>
-          Case studies.
+          Projects.
         </h1>
         <p
-          className="enter mt-4 max-w-prose text-muted-foreground"
+          className="enter mt-4 text-muted-foreground"
           style={{ "--i": 1.5 } as React.CSSProperties}
         >
-          The problem, what I built, the calls I made, and what each one is
-          worth to the people paying for it.
+          The problem, what I built, the calls I made, and what it&apos;s worth
+          to the business.
         </p>
       </section>
 
@@ -42,7 +42,7 @@ export default async function Projects() {
 
       <CtaButton
         href="/contact"
-        label="Have a problem like these?"
+        label="Have a problem like this?"
         hint="let's talk"
         className="mt-12"
       />

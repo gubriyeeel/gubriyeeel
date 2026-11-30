@@ -77,11 +77,16 @@ export default async function Home() {
         >
           <p>
             Frontend engineer at{" "}
-            <span className="text-foreground">Prosple</span>, building products
-            end to end on the side. I care most about the small moments where
-            people hesitate: a button that shifts right before you tap it, a
-            form that scolds you before you&apos;ve finished typing, a screen
-            that loads empty and leaves you wondering if it broke.
+            <span className="text-foreground">Prosple</span> and Computer
+            Science Instructor at{" "}
+            <span className="text-foreground">
+              Pamantasan ng Lungsod ng Muntinlupa
+            </span>
+            , building products end to end on the side. I care most about the
+            small moments where people hesitate: a button that shifts right
+            before you tap it, a form that scolds you before you&apos;ve
+            finished typing, a screen that loads empty and leaves you wondering
+            if it broke.
           </p>
         </div>
       </section>

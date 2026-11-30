@@ -7,7 +7,7 @@ import Project from "@/components/project";
 import { useReducedMotion } from "@/components/motion/use-reduced-motion";
 import { cn } from "@/lib/utils";
 
-/** One full-width case study per slide. Swipe, drag-scroll, arrows or dots. */
+/** One full-width project per slide. Swipe, drag-scroll, arrows or dots. */
 export function ProjectSlider({ projects }: { projects: ProjectType[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
@@ -42,7 +42,7 @@ export function ProjectSlider({ projects }: { projects: ProjectType[] }) {
     <div
       role="region"
       aria-roledescription="carousel"
-      aria-label="Case studies"
+      aria-label="Projects"
       onKeyDown={(e) => {
         if (e.key === "ArrowRight") goTo(active + 1);
         if (e.key === "ArrowLeft") goTo(active - 1);
@@ -66,6 +66,7 @@ export function ProjectSlider({ projects }: { projects: ProjectType[] }) {
         ))}
       </div>
 
+      {count > 1 ? (
       <div className="mt-4 flex items-center justify-between gap-4">
         <div className="flex items-center gap-1.5">
           {projects.map((project, i) => (
@@ -92,7 +93,7 @@ export function ProjectSlider({ projects }: { projects: ProjectType[] }) {
         <div className="flex items-center gap-3">
           <button
             type="button"
-            aria-label="Previous case study"
+            aria-label="Previous project"
             onClick={() => goTo(active - 1)}
             disabled={active === 0}
             className="pressable grid size-10 place-items-center rounded-full bg-card text-muted-foreground hover:bg-secondary hover:text-foreground disabled:pointer-events-none disabled:opacity-40"
@@ -101,7 +102,7 @@ export function ProjectSlider({ projects }: { projects: ProjectType[] }) {
           </button>
           <button
             type="button"
-            aria-label="Next case study"
+            aria-label="Next project"
             onClick={() => goTo(active + 1)}
             disabled={active === count - 1}
             className="pressable grid size-10 place-items-center rounded-full bg-card text-muted-foreground hover:bg-secondary hover:text-foreground disabled:pointer-events-none disabled:opacity-40"
@@ -110,6 +111,7 @@ export function ProjectSlider({ projects }: { projects: ProjectType[] }) {
           </button>
         </div>
       </div>
+      ) : null}
     </div>
   );
 }

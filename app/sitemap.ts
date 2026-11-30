@@ -1,7 +1,10 @@
 import type { MetadataRoute } from "next";
-import { posts } from "#site/content";
+import { getLivePosts } from "@/lib/posts";
 import { siteConfig } from "@/lib/site";
 import { getProjects } from "@/lib/projects";
+
+// Rebuild at most hourly so scheduled posts go live without a deploy.
+export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const routes = ["", "/blogs", "/projects", "/contact"].map((route) => ({
@@ -11,9 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: route === "" ? 1 : 0.7,
   }));
 
-  const blogRoutes = posts
-    .filter((post) => post.published)
-    .map((post) => ({
+  const blogRoutes = getLivePosts().map((post) => ({
       url: `${siteConfig.url}/blogs/${post.slugAsParams}`,
       lastModified: new Date(post.date),
       changeFrequency: "monthly" as const,

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import { posts } from "#site/content";
 import PostRow from "@/components/post-row";
-import { sortPosts } from "@/lib/utils";
+import { getLivePosts } from "@/lib/posts";
 import { siteConfig } from "@/lib/site";
+
+// Rebuild at most hourly so scheduled posts go live without a deploy.
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -27,7 +29,7 @@ export const metadata: Metadata = {
 };
 
 export default function BlogPage() {
-  const sortedPosts = sortPosts(posts.filter((post) => post.published));
+  const sortedPosts = getLivePosts();
 
   return (
     <main>

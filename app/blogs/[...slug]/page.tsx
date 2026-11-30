@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import { posts } from "#site/content";
+import { getLivePosts, isLive } from "@/lib/posts";
 import { MDXContent } from "@/components/mdx-components";
 import { notFound } from "next/navigation";
 import { formatDate } from "@/lib/date";
 import { siteConfig } from "@/lib/site";
+
+// Rebuild at most hourly so scheduled posts go live without a deploy.
+export const revalidate = 3600;
 
 interface PostPageProps {
   params: Promise<{
@@ -24,7 +28,7 @@ export async function generateMetadata({
 }: PostPageProps): Promise<Metadata> {
   const post = await getPostsFromParams(await params);
 
-  if (!post || !post.published) {
+  if (!post || !isLive(post)) {
     return {
       title: "Post not found",
     };
@@ -56,7 +60,7 @@ export async function generateMetadata({
 }
 
 export async function generateStaticParams(): Promise<PostParams[]> {
-  return posts.map((post) => ({
+  return getLivePosts().map((post) => ({
     slug: post.slugAsParams.split("/"),
   }));
 }
@@ -64,7 +68,7 @@ export async function generateStaticParams(): Promise<PostParams[]> {
 export default async function PostPage({ params }: PostPageProps) {
   const post = await getPostsFromParams(await params);
 
-  if (!post || !post.published) {
+  if (!post || !isLive(post)) {
     notFound();
   }
 

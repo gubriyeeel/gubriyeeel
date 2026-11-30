@@ -1,6 +1,6 @@
 ### Gabriel Sufrir
 
-Frontend engineer at **Prosple**, building products end to end on the side. I care most about the small moments where people hesitate: a button that shifts right before you tap it, a form that scolds you before you've finished typing, a screen that loads empty and leaves you wondering if it broke.
+Frontend engineer at **Prosple** and Computer Science Instructor at **Pamantasan ng Lungsod ng Muntinlupa**, building products end to end on the side. I care most about the small moments where people hesitate: a button that shifts right before you tap it, a form that scolds you before you've finished typing, a screen that loads empty and leaves you wondering if it broke.
 
 ---
 

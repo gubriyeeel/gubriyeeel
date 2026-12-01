@@ -194,7 +194,7 @@ export default async function ProjectPage({ params }: PageProps) {
         <CtaButton
           href="/contact"
           label="Get in touch"
-          hint="open to work"
+          hint="open to work and projects"
           className="mt-16"
         />
       )}

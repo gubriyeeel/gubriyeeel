@@ -108,7 +108,7 @@ export default async function ProjectPage({ params }: PageProps) {
           {project.name}
         </h1>
         <p
-          className="enter mt-4 text-lg leading-relaxed text-muted-foreground"
+          className="enter mt-4 text-base leading-relaxed text-muted-foreground"
           style={{ "--i": 1.5 } as React.CSSProperties}
         >
           {project.tagline}

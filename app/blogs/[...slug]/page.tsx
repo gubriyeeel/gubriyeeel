@@ -106,14 +106,14 @@ export default async function PostPage({ params }: PostPageProps) {
         {formatDate(post.date)}
       </time>
       <h1
-        className="enter mt-2 text-3xl sm:text-4xl"
+        className="enter mt-2 text-2xl sm:text-3xl"
         style={{ "--i": 1 } as React.CSSProperties}
       >
         {post.title}
       </h1>
       {post.description ? (
         <p
-          className="enter mt-4 text-lg text-muted-foreground"
+          className="enter mt-4 text-base text-muted-foreground"
           style={{ "--i": 2 } as React.CSSProperties}
         >
           {post.description}

@@ -16,7 +16,7 @@ export function SectionTitle({
         {eyebrow ? (
           <p className="text-sm text-muted-foreground">{eyebrow}</p>
         ) : null}
-        <h2 className="m-0 mt-1 text-3xl tracking-[-0.035em]">{title}</h2>
+        <h2 className="m-0 mt-1 text-2xl tracking-[-0.03em]">{title}</h2>
       </div>
       {action ? (
         <Link

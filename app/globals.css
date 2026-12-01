@@ -52,7 +52,9 @@
   }
 
   html {
-    @apply touch-manipulation scroll-smooth text-base antialiased;
+    @apply touch-manipulation scroll-smooth antialiased;
+    /* 15px at default settings. A percentage still follows the reader's browser font size. */
+    font-size: 93.75%;
     text-rendering: optimizeLegibility;
     color-scheme: dark;
   }
@@ -66,7 +68,7 @@
   }
 
   h1 {
-    @apply text-4xl font-semibold tracking-[-0.035em] sm:text-5xl;
+    @apply text-3xl font-semibold tracking-[-0.035em] sm:text-4xl;
   }
 
   h2 {
@@ -104,7 +106,7 @@
   }
 
   .chip {
-    @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-secondary px-3 py-1 text-xs font-medium text-foreground/80;
+    @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-secondary px-3 py-1 text-[0.8rem] font-medium text-foreground/80;
   }
 
   .link-underline {

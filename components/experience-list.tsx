@@ -13,7 +13,7 @@ function fmt(date: string) {
   });
 }
 
-/** Every role visible at a glance; expand one to see its stack. */
+/** Every role visible at a glance; expand one to see its impact and stack. */
 export function ExperienceList({ experiences }: { experiences: Experience[] }) {
   const [open, setOpen] = useState<number | null>(0);
 
@@ -24,7 +24,8 @@ export function ExperienceList({ experiences }: { experiences: Experience[] }) {
         const current = !exp.end;
         const end = exp.end ? fmt(exp.end) : "Present";
         const period = exp.start ? `${fmt(exp.start)} – ${end}` : end;
-        const expandable = exp.tech.length > 0;
+        const highlights = exp.highlights ?? [];
+        const expandable = exp.tech.length > 0 || highlights.length > 0;
         return (
           <li
             key={exp.companyName}
@@ -89,6 +90,22 @@ export function ExperienceList({ experiences }: { experiences: Experience[] }) {
                   <p className="mb-3 text-sm text-muted-foreground sm:hidden">
                     {period}
                   </p>
+                  {highlights.length > 0 ? (
+                    <ul className="mb-4 flex flex-col gap-2">
+                      {highlights.map((line) => (
+                        <li
+                          key={line}
+                          className="flex gap-3 text-sm leading-relaxed text-muted-foreground"
+                        >
+                          <span
+                            aria-hidden
+                            className="mt-[0.6em] size-1 shrink-0 rounded-full bg-brand"
+                          />
+                          <span>{line}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
                   <ul className="flex flex-wrap gap-1.5">
                     {exp.tech.map((t) => (
                       <li key={t} className="chip">

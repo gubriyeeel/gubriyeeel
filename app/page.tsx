@@ -11,6 +11,13 @@ import { Reveal } from "@/components/motion/reveal";
 import { CtaButton } from "@/components/cta-button";
 import { siteConfig } from "@/lib/site";
 
+// Headline numbers, each taken from a role in the experience list below.
+const stats = [
+  { value: "7+ yrs", label: "shipping web products" },
+  { value: "~3M", label: "students reached at Prosple" },
+  { value: "92%", label: "faster listings at Reelist8" },
+];
+
 // Rebuild at most hourly so scheduled posts go live without a deploy.
 export const revalidate = 3600;
 
@@ -48,6 +55,19 @@ export default async function Home() {
     url: siteConfig.url,
     sameAs: [siteConfig.links.linkedin, siteConfig.links.github],
     jobTitle: "Frontend Specialist Engineer",
+    worksFor: { "@type": "Organization", name: "Prosple" },
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: "Pamantasan ng Lungsod ng Muntinlupa",
+    },
+    knowsAbout: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "GraphQL",
+      "Node.js",
+      "UX design",
+    ],
   };
 
   const websiteJsonLd = {
@@ -89,6 +109,25 @@ export default async function Home() {
             if it broke.
           </p>
         </div>
+
+        <dl
+          className="enter mt-8 grid grid-cols-3 gap-3"
+          style={{ "--i": 3 } as React.CSSProperties}
+        >
+          {stats.map((stat) => (
+            <div
+              key={stat.label}
+              className="surface flex flex-col gap-1 p-4 sm:p-5"
+            >
+              <dt className="order-2 text-xs leading-snug text-muted-foreground sm:text-sm">
+                {stat.label}
+              </dt>
+              <dd className="order-1 text-xl font-semibold tracking-tight tabular-nums sm:text-2xl">
+                {stat.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <Reveal as="section" className="mt-6">

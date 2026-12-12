@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { ProjectSlider } from "@/components/project-slider";
-import { getProjects } from "@/lib/projects";
 import { getLivePosts } from "@/lib/posts";
 import PostRow from "@/components/post-row";
 import { SectionTitle } from "@/components/section-title";
@@ -45,7 +43,6 @@ export const metadata: Metadata = {
 
 export default async function Home() {
   const sortedPosts = getLivePosts();
-  const projects = await getProjects();
   const experiences = await getExperiences();
 
   const personJsonLd = {
@@ -133,18 +130,6 @@ export default async function Home() {
       <Reveal as="section" className="mt-6">
         <SectionTitle title="Experience" />
         <ExperienceList experiences={experiences} />
-      </Reveal>
-
-      <Reveal as="section" className="mt-16">
-        <SectionTitle
-          title="Projects"
-          action={
-            projects.length > 1
-              ? { href: "/projects", label: "See all" }
-              : undefined
-          }
-        />
-        <ProjectSlider projects={projects} />
       </Reveal>
 
       <Reveal as="section" className="mt-16">

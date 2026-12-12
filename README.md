@@ -1,14 +1,19 @@
 ### Gabriel Sufrir
 
-Frontend engineer at **Prosple** and Computer Science Instructor at **Pamantasan ng Lungsod ng Muntinlupa**, building products end to end on the side. I care most about the small moments where people hesitate: a button that shifts right before you tap it, a form that scolds you before you've finished typing, a screen that loads empty and leaves you wondering if it broke.
+Frontend engineer with 7+ years of shipping React and TypeScript products, currently at **Prosple** and teaching Computer Science part-time at **Pamantasan ng Lungsod ng Muntinlupa**. I care most about the small moments where people hesitate: a button that shifts right before you tap it, a form that scolds you before you've finished typing, a screen that loads empty and leaves you wondering if it broke.
 
----
+#### What I've shipped
 
-#### Selected work
+- **Prosple:** led location features used by about 3 million students, and core search work that raised retention by about 32%.
+- **Prosple:** architected the company's first public package, removing Apollo from the codebase and improving caching and performance by 12%.
+- **Reelist8:** cut listing load times by 92% (6 s to 0.5 s) with caching, code splitting and server rendering in Next.js, and built real-time messaging with Socket.io, Bun and Express.
+- **Kainly** ([live](https://www.kainly.com) · [case study](https://gubriyeeel.vercel.app/projects/kainly)): a calorie tracker that installs from the browser and reminds you to log, built solo from product to code.
 
-- **[Kainly](https://gubriyeeel.vercel.app/projects/kainly)** ([live](https://www.kainly.com)): a calorie tracker that installs from the browser and reminds you to log.
+#### Writing
 
-[Projects](https://gubriyeeel.vercel.app/projects) · [Writing](https://gubriyeeel.vercel.app/blogs)
+Notes on interface details that change how people feel about a product: [empty states](https://gubriyeeel.vercel.app/blogs/empty-states-are-your-real-onboarding), [form validation](https://gubriyeeel.vercel.app/blogs/form-validation-that-doesnt-feel-like-scolding), [loading states](https://gubriyeeel.vercel.app/blogs/loading-states-are-a-conversation-about-time) and [more](https://gubriyeeel.vercel.app/blogs).
+
+Open to frontend and full-stack roles, remote or with relocation. [Get in touch](https://gubriyeeel.vercel.app/contact).
 
 ---
 

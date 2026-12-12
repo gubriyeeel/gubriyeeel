@@ -46,6 +46,13 @@ export default function ContactPage() {
           Hiring for a frontend role, or have a product where people hesitate,
           misclick or drop off? Send me the details.
         </p>
+        <p
+          className="enter mt-3 text-sm text-muted-foreground"
+          style={{ "--i": 2.5 } as React.CSSProperties}
+        >
+          Based in Manila (UTC+8). Open to remote roles and to relocating,
+          including to Germany and the rest of Europe.
+        </p>
       </section>
 
       <div className="flex flex-col gap-3">

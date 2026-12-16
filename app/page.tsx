@@ -20,7 +20,7 @@ const stats = [
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Gubriyel | Software Engineer",
+  title: siteConfig.name,
   description:
     "Gabriel Sufrir is a frontend engineer at Prosple who builds interfaces around how people actually think, drawing on psychology and a full-stack background.",
   alternates: {
@@ -29,13 +29,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: siteConfig.url,
-    title: "Gabriel Sufrir | Frontend Engineer Portfolio",
+    title: siteConfig.name,
     description:
       "Frontend engineer building interfaces around how people actually think.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Gabriel Sufrir | Frontend Engineer Portfolio",
+    title: siteConfig.name,
     description:
       "Frontend engineer building interfaces around how people actually think.",
   },
